@@ -3,6 +3,7 @@
 
 #include "starter.hpp"
 
+// Mostly modified from https://github.com/atcoder/ac-library/blob/master/atcoder/segtree.hpp
 template <class T, T (*op)(T, T), T one> struct SegmentTree {
   int size = 1, n;
   vector<T> tree;

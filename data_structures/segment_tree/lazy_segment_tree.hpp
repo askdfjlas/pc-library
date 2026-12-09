@@ -3,6 +3,7 @@
 
 #include "starter.hpp"
 
+// Mostly modified from https://github.com/atcoder/ac-library/blob/master/atcoder/lazysegtree.hpp
 template <
   class T,
   T (*op)(T, T),
