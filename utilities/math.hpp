@@ -19,9 +19,9 @@ namespace math {
   }
   
   /*
-  For x, y >= 0, returns [g, a, b] such that g = gcd(x, y), and ax + by = g
-  max(g, |a|, |b|) <= max(x, y, 1) and it can't overflow
-  */
+   * For x, y >= 0, returns [g, a, b] such that g = gcd(x, y), and ax + by = g
+   * max(g, |a|, |b|) <= max(x, y, 1) and it can't overflow
+   */
   template <typename T>
   tuple<T, T, T> extended_gcd(T x, T y) {
     if(x == 0) return {y, T(0), T(1)};

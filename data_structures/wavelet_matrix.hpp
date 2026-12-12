@@ -5,14 +5,14 @@
 #include "utilities/bits.hpp"
 
 /*
-[RangeSummer] gets constructed with some [vector<T> a] and should support the following operations:
-
-- [range_sum(int l, int r)] should return [a[l] + a[l + 1] + ... + a[r]]
-- [update(int i, T delta)] should set [a[i]] to [a[i] + delta]
-- [set(int i, T x)] should set [a[i]] to [x]
-
-In particular, [FenwickTree<T>] satisfies this interface
-*/
+ * [RangeSummer] gets constructed with some [vector<T> a] and should support the following operations:
+ *
+ * - [range_sum(int l, int r)] should return [a[l] + a[l + 1] + ... + a[r]]
+ * - [update(int i, T delta)] should set [a[i]] to [a[i] + delta]
+ * - [set(int i, T x)] should set [a[i]] to [x]
+ * 
+ * In particular, [FenwickTree<T>] satisfies this interface
+ */
 template <class T, T (*op)(T, T), T one, class RangeSummer, typename Key = int>
 struct WaveletMatrix {
   int layers;
@@ -80,11 +80,11 @@ struct WaveletMatrix {
     return {Key(0), T(0)};
   }
   /*
-  Let [b[l], b[l + 1], ..., b[r]] be [a[l], a[l + 1], ..., a[r]] stable-sorted by key. Let t(i), where l <= i <= r, be 
-  the tuple (number of elements, sum of Ts) that corresponds to b[l...i]. Assuming that [f] is monotonic on 
-  [t(l), t(l + 1), ..., t(r)], returns the first t(i) such that f(t(i)) returns true, along with the highest key. If it
-  never returns true, returns {...t(r), b[r]'s key}
-  */
+   * Let [b[l], b[l + 1], ..., b[r]] be [a[l], a[l + 1], ..., a[r]] stable-sorted by key. Let t(i), where l <= i <= r,
+   * be the tuple (number of elements, sum of Ts) that corresponds to b[l...i]. Assuming that [f] is monotonic on 
+   * [t(l), t(l + 1), ..., t(r)], returns the first t(i) such that f(t(i)) returns true, along with the highest key. If
+   * it never returns true, returns {...t(r), b[r]'s key}
+   */
   tuple<int, T, Key> first_true_from_lowest_keys(
     [[maybe_unused]] int l,
     [[maybe_unused]] int r,
@@ -94,7 +94,6 @@ struct WaveletMatrix {
     assert(false);
     return {0, T(0), Key(0)};
   }
-  // 
   // Same as [first_true_from_lowest_keys] but deals with suffixes of [b]
   tuple<int, T, Key> first_true_from_highest_keys(int l, int r, function<bool(int, T)> f) {
     assert(0 <= l && l <= r && r < (int)keys.size());
