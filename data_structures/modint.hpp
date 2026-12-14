@@ -12,6 +12,10 @@ template <unsigned int MOD> struct Mint {
     else if(v_ >= MOD) [[unlikely]] v = v_ % MOD;
     else v = v_;
   }
+  static constexpr pair<Mint, int> primitive_root_and_order() {
+    if constexpr(MOD == 998244353) return {Mint(3), MOD - 1};
+    else throw;
+  }
   Mint& operator+=(const Mint& rhs) {
     v += rhs.v;
     if(v >= MOD) v -= MOD;
