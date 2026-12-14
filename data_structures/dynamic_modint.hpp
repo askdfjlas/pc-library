@@ -60,6 +60,7 @@ struct DynamicMint {
   bool operator<=(const DynamicMint& rhs) { return v <= rhs.v; }
   bool operator>(const DynamicMint& rhs) { return v > rhs.v; }
   bool operator>=(const DynamicMint& rhs) { return v >= rhs.v; }
+  explicit operator int() const { return v; }
   DynamicMint pow(ll p) const { return math::mod_pow(v, p, mod); }
   DynamicMint inv() const { return math::mod_inv(v, mod); }
   friend ostream& operator<<(ostream& os, const DynamicMint rhs) { return os << rhs.v; }
